@@ -1,0 +1,19 @@
+<section class="grid grid-2">
+  <div class="card">
+    <h3>Hello, <%= currentUser.name %> 👋</h3>
+    <p>Welcome to your dashboard. Use the links to view or submit queries.</p>
+    <p><a class="btn" href="/queries/new">Submit a new query</a></p>
+  </div>
+  <div class="card">
+    <h3>Your latest queries</h3>
+    <ul class="mini-list">
+      <% if (typeof latestQueries !== 'undefined' && latestQueries.length) { %>
+        <% latestQueries.forEach(function(q){ %>
+          <li><a href="/queries/<%= q._id %>"><%= q.title %></a> — <small><%= q.status %></small></li>
+        <% }) %>
+      <% } else { %>
+        <li>No recent queries.</li>
+      <% } %>
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+<section class="card">
+  <div class="list-header">
+    <h2>Queries</h2>
+    <a class="btn" href="/queries/new">New Query</a>
+  </div>
+  <ul class="queries-list">
+    <% if (queries.length === 0) { %>
+      <li class="muted">No queries yet.</li>
+    <% } %>
+    <% queries.forEach(q => { %>
+      <li class="query-item <%= q.status==='answered' ? 'answered' : '' %>">
+        <a href="/queries/<%= q._id %>"><strong><%= q.title %></strong></a>
+        <div class="meta"><%= q.student.name %> • <%= new Date(q.createdAt).toLocaleString() %> • <span class="status"><%= q.status %></span></div>
+      </li>
+    <% }) %>
+  </ul>
+</section>

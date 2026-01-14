@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title><%= title || 'Student Query Solver' %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">Student<span>Query</span></a>
+      <nav class="nav">
+        <% if (currentUser) { %>
+          <a href="/dashboard">Dashboard</a>
+          <a href="/queries">Queries</a>
+          <form id="logoutForm" action="/logout" method="POST" style="display:inline">
+            <button class="btn small" type="submit">Logout</button>
+          </form>
+        <% } else { %>
+          <a href="/login">Login</a>
+          <a href="/signup" class="btn small">Signup</a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="alert alert-error"><%= error %></div>
+    <% } %>
+    <%- body %>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Made with ❤️ — Student Query Solver</div>
+  </footer>
+</body>
+</html>
